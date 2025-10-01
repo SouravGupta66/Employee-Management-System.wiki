@@ -5,14 +5,14 @@
 **Chair:** Swarup Mazumder (SM)  
 **Notetaker:** Saymon Ahmed (SA)  
 
----
+
 
 ## Decisions
 - JSDocs will be used as the documentation tool.  
 - Airbnb JavaScript Style Guide will be followed for coding standards.  
 - Everyone confirmed they are able to use Git, GitHub Wiki, Trello, and Discord.  
 
----
+
 
 ## Actions (Detailed List)
 
@@ -28,7 +28,7 @@
   - **Assigned to:** SD, SA, SM, AR  
   - **Deadline:** —  
 
----
+
 
 ## Actions (Table Format)
 
