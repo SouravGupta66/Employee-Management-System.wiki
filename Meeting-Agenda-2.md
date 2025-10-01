@@ -1,4 +1,4 @@
-# Meeting Agenda – 2
+# Meeting Agenda 2
 
 **Date/Location:** 26-September-2025 at 10:30 am in Discord  
 
