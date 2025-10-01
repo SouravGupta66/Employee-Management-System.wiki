@@ -1,7 +1,7 @@
-# Meeting Minutes – 2
+# Meeting Minutes 2
 
 **Date/Location:** 26-September-2025 from 10:30 pm to 11:00 pm in Discord  
-**Attendees:** Abdullah Al Rohan (AR), Azmain Sadik Rakin (AS), Shourav Das (SD), Swarup Mazumder (SM), Saymon Ahmed (SA)  
+**Attendees:** Abdullah Al Rohan (AR), Azmine Sadik Rakin (AS), Shourav Das (SD), Swarup Mazumder (SM), Saymon Ahmed (SA)  
 **Chair:** Swarup Mazumder (SM)  
 **Notetaker:** Saymon Ahmed (SA)  
 
