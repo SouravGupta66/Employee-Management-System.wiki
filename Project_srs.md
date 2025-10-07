@@ -1,0 +1,1 @@
+[SRS](https://github.com/SouravGupta66/Employee-Management-System/blob/main/project_SRS.pdf)
