@@ -1,1 +1,0 @@
-[see project Documentation](https://github.com/SouravGupta66/Employee-Management-System/blob/main/Documentation_project.pdf)
