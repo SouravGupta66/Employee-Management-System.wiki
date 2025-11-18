@@ -22,10 +22,15 @@ The system allows admins to create, assign, and monitor employee tasks, while em
 
 ## Use Case Diagrams
 
-![ok](assets/authcase.jpg)
-![ok](assets/maincase.jpg)
+![ok](assets/rakcase.jpg)
+![ok](assets/anikcase.jpg)
+![ok](assets/symcase.jpg)
 
 ## User Interface
+
+All of the user interfaces are based on
+[these](https://www.figma.com/design/kRpcyWJLnDn8HwofVdPP2Y/STM-UI)
+prototypes on Figma.
 
 ### Access Management
 
