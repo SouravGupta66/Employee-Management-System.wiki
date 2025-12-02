@@ -25,6 +25,7 @@ The system allows admins to create, assign, and monitor employee tasks, while em
 ![ok](assets/rakcase.jpg)
 ![ok](assets/anikcase.jpg)
 ![ok](assets/symcase.jpg)
+![ok](assets/dashboard.drawio.svg)
 
 ## User Interface
 
