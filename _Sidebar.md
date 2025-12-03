@@ -1,2 +1,3 @@
 - [Software Requirement Specification](https://github.com/SouravGupta66/Employee-Management-System/blob/main/SRS.pdf)
 - [Documentation Tool](https://github.com/SouravGupta66/Employee-Management-System/blob/main/Documentation%20Tool.pdf)
+- [User Stories](https://github.com/SouravGupta66/Employee-Management-System/blob/main/user-stories.pdf)
