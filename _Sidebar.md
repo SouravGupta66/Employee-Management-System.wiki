@@ -1,3 +1,5 @@
-- [Software Requirement Specification](https://github.com/SouravGupta66/Employee-Management-System/blob/main/SRS.pdf)
-- [Documentation Tool](https://github.com/SouravGupta66/Employee-Management-System/blob/main/Documentation%20Tool.pdf)
-- [User Stories](https://github.com/SouravGupta66/Employee-Management-System/blob/main/user-stories.pdf)
+# Useful Links
+
+- [Software Requirement Specification](https://raw.githubusercontent.com/wiki/SouravGupta66/Employee-Management-System/SRS.pdf)
+- [Documentation Tool](https://raw.githubusercontent.com/wiki/SouravGupta66/Employee-Management-System/Documentation%20Tool.pdf)
+- [User Stories](https://raw.githubusercontent.com/wiki/SouravGupta66/Employee-Management-System/user-stories.pdf)
