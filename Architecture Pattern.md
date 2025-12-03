@@ -1,186 +1,104 @@
-# Architecture Pattern Selection & Justification
+# Architecture Pattern Selection and Justification
 
-## 1. Selected Architecture Pattern
+## 1. Introduction
 
-**Client–Server Architecture using MERN Stack (MongoDB, Express.js, React, Node.js)**
+The **Employee Task Management System (EMS)** is a web‑based application used for managing employee accounts, tasks, work logs, and reporting.  
+The system includes two main users: **Admin** and **Employee**.
 
-The Employee Task Management & Work Logging System (EMS) follows a hybrid architecture:
-
-- A **Client–Server model** for communication
-- **Component-based architecture** on the frontend
-- **Modular MVC** (Model–Controller–Routes) on the backend
-- **RESTful API** style for service communication
-
-This approach ensures clear separation of concerns, scalability, and maintainability.
+For this system, we use a **pure MVC (Model–View–Controller)** architecture.
 
 ---
 
-## 2. Why This Architecture Was Selected
+### **Chosen Pattern: MVC (Model–View–Controller)**
 
-### 2.1 Client–Server Architecture
-
-The system divides responsibilities:
-
-- **Client (React)** handles UI, task visualization, and interactions.
-- **Server (Node.js + Express)** handles API logic, authentication, data validation, and communication with the database.
-
-**Justification**
-
-- Ideal for multi-user systems (Admin + Employees)
-- Scales horizontally with more users
-- Allows independent deployment and updates for frontend and backend
+The **Employee Task Management System (EMS)** uses the **MVC architecture pattern** as the foundational structure for both backend and frontend design. MVC cleanly separates the application into three logical components—**Model**, **View**, and **Controller**—improving maintainability, scalability, and testability.
 
 ---
 
-## 3. Backend Architecture Pattern – Modular MVC
+# Why MVC Was Selected
 
-The backend does not serve HTML, but it uses the **Model + Controller + Route** separation:
+## **1. Clear Separation of Concerns**
 
-### Models
+    - Models handle data and business logic.
+    - Views handle UI and user interactions.
+    - Controllers act as the bridge between UI and backend logic.
 
-MongoDB models using Mongoose:
+This separation ensures cleaner code and easier debugging.
 
-- User
-- Task
-- WorkLog
+## **2. Perfect Fit for React + Node/Express + MongoDB**
 
-### Routes
+    - React naturally aligns with the View in MVC.
+    - Express routes/controllers map directly to the Controller layer.
+    - MongoDB models (Mongoose) represent the Model layer.
 
-REST endpoints organized by module:
+## **3. Scalability**
 
-- `/auth`
-- `/tasks`
-- `/worklogs`
+As EMS grows (more users, tasks, work logs), MVC makes it easy to:
 
-### Controllers (embedded within route handlers)
+    - Add new screens or features without breaking existing ones.
+    - Modify models or controllers independently.
 
-Each route performs isolated responsibilities like:
+## **4. Easy Collaboration for Team-Based Projects**
 
-- Creating tasks
-- Updating statuses
-- Storing work logs
-- File uploads
+Each team member can focus on different layers:
 
-**Justification**
-
-- Improves structure and maintainability
-- Easy to test modules individually
-- Reduces code duplication
-- Supports incremental expansion (e.g., notifications, reporting)
+    - UI team → Views
+    - Backend team → Models & Controllers
+    - API team → Routing & services
 
 ---
 
-## 4. Frontend Architecture Pattern – Component-Based UI (React)
+# Why Other Architecture Patterns Were Not Selected
 
-React is structured using:
-
-- Reusable components
-- Local state using hooks
-- Minimal global state
-- Page-based routing (Login, Dashboard, WorkLog page, Admin Task Create)
-
-### Benefits
-
-- Easier to maintain UI components
-- Components are reusable (TaskCard, UploadModal, CalendarModal)
-- Faster updates with Virtual DOM
-- Naturally supports modern UX patterns for dashboards
-
-**Justification**
-
-- Perfect for interactive dashboard systems
-- Clean separation of UI sections
-- Allows rapid feature development
+Below is a comparison explaining why **MVVM**, **MVP**, **Layered Architecture**, and **Microservices** were not used.
 
 ---
 
-## 5. API Architecture Pattern – RESTful API
+# Alternative Patterns
 
-All backend routes use REST principles:
+## **1. MVVM (Model–View–ViewModel)**
 
-- `GET` → fetch data
-- `POST` → create data
-- `PATCH` → update data
-- `DELETE` → remove data
-
-Example endpoints:
-
-- `GET /tasks/user/:id`
-- `POST /tasks/complete-with-file`
-- `PATCH /tasks/:taskId/status`
-- `GET /tasks/users/summary`
-
-**Justification**
-
-- Easy to document and integrate
-- Most widely adopted API style
-- Works efficiently with React fetch/axios
-- Stateless, scalable, and caching-friendly
+| Aspect       | Why Not Used                                              |
+| ------------ | --------------------------------------------------------- |
+| Designed for | Frameworks like Vue, Angular, SwiftUI                     |
+| Weak fit     | React already uses hooks/state, not ViewModels            |
+| Complexity   | Adds unnecessary abstraction                              |
+| Conclusion   | MVVM provides no clear advantage for a React–Node project |
 
 ---
 
-## 6. Data Architecture – NoSQL (MongoDB)
+## **2. MVP (Model–View–Presenter)**
 
-MongoDB stores data in flexible JSON-like documents.
-
-### Benefits
-
-- Ideal for systems where task structure can evolve (file uploads, comments, logs)
-- Faster reads/writes for large datasets
-- Works naturally with JavaScript via Mongoose
-
-**Justification**
-
-- The system needs flexible data models
-- Tasks and logs change frequently
-- Easier to scale horizontally
+| Aspect        | Why Not Used                                                       |
+| ------------- | ------------------------------------------------------------------ |
+| Designed for  | Android apps, UI-heavy apps                                        |
+| Presenter     | Would heavily complicate communication between React ↔ backend     |
+| Code overhead | Too many boilerplate files                                         |
+| Conclusion    | MVP is too UI-centric and not suitable for API-driven architecture |
 
 ---
 
-## 7. Middleware Architecture (Express)
+## **3. Layered Architecture (N-Tier)**
 
-Express middlewares are used for:
-
-- JSON body parsing
-- CORS handling
-- Authentication (future JWT)
-- File uploads (Multer)
-- Logging (Pino/Winston in future)
-
-**Justification**
-
-- Centralized request handling
-- Clean cross-cutting logic
-- Easy to extend and maintain
+| Aspect     | Why Not Used                                                      |
+| ---------- | ----------------------------------------------------------------- |
+| Design     | Strict layers: Presentation → Business → Data                     |
+| Problem    | React (frontend) and Node (backend) already operate independently |
+| Drawback   | Overly formal structure for a small/medium system                 |
+| Conclusion | MVC already gives enough separation without unnecessary layers    |
 
 ---
 
-## 8. Why This Architecture Is Optimal
+# Final Justification
 
-| Project Requirement | Architecture Benefit                       |
-| ------------------- | ------------------------------------------ |
-| Multi-user roles    | Component-based UI + secure backend routes |
-| Task automation     | REST APIs + modular backend                |
-| Work logging        | Flexible NoSQL structure                   |
-| File uploads        | Multer middleware integration              |
-| Reporting           | Fast aggregations via MongoDB              |
-| Notifications       | Extendable architecture                    |
-| Maintainability     | Modular MVC + React components             |
-| Scalability         | Client–Server + NoSQL                      |
+MVC is the **best architecture** for this project because:
 
----
+    - Fits perfectly with the React–Node–MongoDB tech stack
+    - Provides clean separation of concerns
+    - Reduces complexity
+    - Helps 5 team members work independently
+    - Supports long-term scalability
 
-## 9. Final Justification
-
-This architecture was chosen because it:
-
-- Scales well for growing teams
-- Is easy to maintain and extend
-- Provides excellent performance
-- Follows modern web development standards
-- Supports rapid development cycles
-- Cleanly separates frontend, backend, and database logic
-
-It is the most suitable pattern for a **task management**, **work logging**, and **employee monitoring** system with multi-role access control.
+It is the most **balanced**, **practical**, and **maintainable** choice for EMS.
 
 ---
